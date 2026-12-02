@@ -84,6 +84,14 @@ npm run dev
 - Tarih API'de her yerde `GG-AA-YYYY`, veritabanında `Date` (`src/utils/date.js`); seed'de 2 geçmiş tarihli etkinlik.
 - Collection Runner: 18 istek, 45 test, hepsi yeşil. Ayrıntılar: [backend/README.md](backend/README.md)
 
+## 🔐 Sprint 10: Kayıt, giriş ve JWT
+- `POST /auth/register` (201; eksik alan ya da kısa parola 400, aynı e-posta 409), `POST /auth/login` (`{ token, user }`), `GET /auth/me`.
+- Parola `bcryptjs` ile hash'lenir (`passwordHash`), hiçbir yanıtta görünmez. Yanlış parola ve olmayan e-posta aynı mesajla 401.
+- `src/middleware/auth.js`: `Authorization: Bearer <token>` başlığını `jwt.verify` ile doğrular; yok, bozuk, Bearer'sız, başka secret ya da süresi dolmuş token 401.
+- Etkinlik POST, PATCH, DELETE token ister; `owner` token'dan gelir. Başkasının etkinliği 403, kendininki 200 / 204. GET'ler serbest.
+- `JWT_SECRET` ve `JWT_EXPIRES_IN` sadece `.env`'de; secret yoksa sunucu açılmaz. Seed, hash'li parolalı bir seed kullanıcısı oluşturur.
+- Ayrıntılar: [backend/README.md](backend/README.md)
+
 ---
 **Geliştirici:** Namık Özköse · 2416501021
 
