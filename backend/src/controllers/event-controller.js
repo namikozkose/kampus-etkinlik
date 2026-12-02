@@ -53,7 +53,8 @@ export async function getEventById(req, res, next) {
 // POST /events — doğrulamayı schema yapar, controller 400'e çevirir
 export async function createEvent(req, res, next) {
   try {
-    const event = await Event.create(req.body ?? {});
+    // Önce body, sonra owner: body'deki sahte owner'ı token'daki ezer
+    const event = await Event.create({ ...(req.body ?? {}), owner: req.user.id });
     res.status(201).json(event);
   } catch (err) {
     if (err.name === "ValidationError") {
@@ -64,7 +65,7 @@ export async function createEvent(req, res, next) {
   }
 }
 
-const KORUNAN_ALANLAR = ["_id", "createdAt", "updatedAt", "__v"];
+const KORUNAN_ALANLAR = ["_id", "createdAt", "updatedAt", "__v", "owner"];
 
 // PATCH /events/:id — sadece gönderilen alanlar değişir
 export async function updateEvent(req, res, next) {
