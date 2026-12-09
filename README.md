@@ -92,6 +92,14 @@ npm run dev
 - `JWT_SECRET` ve `JWT_EXPIRES_IN` sadece `.env`'de; secret yoksa sunucu açılmaz. Seed, hash'li parolalı bir seed kullanıcısı oluşturur.
 - Ayrıntılar: [backend/README.md](backend/README.md)
 
+## 🔗 Sprint 11: Frontend ile backend'i bağlama
+- Sahte veri silindi (`src/data`); bütün istekler tek ortak **Axios** istemcisinden (`frontend/src/api/client.ts`) geçer, adres yalnızca `VITE_API_BASE_URL`'den gelir.
+- Liste, detay ve yaklaşanlar API'den; arama ve kategori `/events?search=&category=` parametresi olarak gider. Her sayfada "Yükleniyor…", "Henüz etkinlik yok." ve hata mesajı var.
+- Kayıt ve giriş formları gerçek; token `localStorage`'da, yenileyince `/auth/me` ile oturum geri gelir. Menüde ad ve Çıkış.
+- Ekleme, düzenleme ve silme API'ye gider, liste yenilemeden güncellenir; Düzenle ve Sil yalnızca etkinliğin sahibine görünür. Yönetim sayfaları giriş ister.
+- Backend'de CORS yalnızca `CORS_ORIGIN` adresine izin verir.
+- Ayrıntılar: [frontend/README.md](frontend/README.md)
+
 ---
 **Geliştirici:** Namık Özköse · 2416501021
 

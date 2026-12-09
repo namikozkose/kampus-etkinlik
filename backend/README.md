@@ -1,4 +1,4 @@
-# Kampüs Etkinlikleri — Backend (Sprint 10)
+# Kampüs Etkinlikleri — Backend (Sprint 11)
 
 Namık Özköse · 2416501021
 
@@ -28,6 +28,7 @@ npm run dev            # http://localhost:3000
 | `PORT` | `3000` | Sunucunun dinlediği port. Yoksa 3000. |
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/kampus` | Veritabanı adresi, sonunda veritabanı adı (`/kampus`). Zorunlu: yoksa sunucu "MONGODB_URI tanımlı değil" diyerek başlamaz. |
 | `JWT_SECRET` | uzun rastgele değer | Token'ları imzalayan gizli anahtar. Zorunlu: yoksa sunucu "JWT_SECRET tanımlı değil" diyerek başlamaz. Üretmek için: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `CORS_ORIGIN` | `http://localhost:5173` | Tarayıcıdan yalnızca bu adresteki frontend'in isteklerine izin verilir (sonunda `/` olmaz). Tanımlı değilse hiçbir siteye izin verilmez. |
 | `JWT_EXPIRES_IN` | `1h` | Token'ın geçerlilik süresi. Süresi dolan token 401 alır. |
 
 `.env` GitHub'a gönderilmez (`.gitignore`). Gerçek Atlas adresi, şifre ve `JWT_SECRET` sadece `.env` dosyasında durur; kodda yedek secret yok, `.env.example`'da yer tutucu var.
@@ -94,7 +95,7 @@ User (`src/models/user-model.js`): `name` zorunlu; `email` zorunlu, `unique`, `l
 | `src/utils/date.js` | `parseDate` ("15-10-2026" → Date), `formatDate` (Date → "15-10-2026"), `todayStart` (`/upcoming` için) |
 | `src/data/seed-events.js` | 6 örnek etkinlik (id yok, 2'si geçmiş tarihli) |
 | `src/seed.js` | `npm run seed`: etkinlikleri ve kullanıcıları siler, hash'li parolalı bir seed kullanıcısı oluşturur, 6 etkinliği onun adına ekler |
-| `src/app.js` | Express uygulaması, middleware, route'lar, 404 ve hata middleware'i |
+| `src/app.js` | Express uygulaması, `cors({ origin: CORS_ORIGIN })`, middleware, route'lar, 404 ve hata middleware'i |
 | `src/server.js` | `.env`'i okur, `JWT_SECRET` yoksa durur, önce veritabanına bağlanır, sonra portu dinler |
 | `src/routes/event-routes.js` | Hangi adres hangi fonksiyona gider; `/upcoming`, `/:id`'den önce; POST, PATCH, DELETE önce `auth` |
 | `src/controllers/event-controller.js` | `find`, `findById`, `create`, `findByIdAndUpdate`, `deleteOne` ile isteği işler; güncelle/sil öncesi sahiplik kontrolü |
