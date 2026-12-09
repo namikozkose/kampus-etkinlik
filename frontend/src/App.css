@@ -584,3 +584,36 @@ textarea[aria-invalid="true"] {
     font-weight: 700;
   }
 }
+
+/* ---------- Sprint 11 eklemeleri ---------- */
+
+/* Menüde giriş yapan kullanıcının adı ve Çıkış düğmesi (sağa yaslı) */
+.menu-kullanici {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-s);
+  margin-left: auto;
+  color: var(--renk-baslik-yazi);
+}
+
+.menu-cikis {
+  background: transparent;
+  color: var(--renk-baslik-yazi);
+  border: 2px solid var(--renk-baslik-yazi);
+}
+
+.menu-cikis:hover,
+.menu-cikis:focus-visible {
+  background: var(--renk-baslik-yazi);
+  color: var(--renk-ana);
+}
+
+/* İstek sürerken kilitli düğme */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.baskasina-ait {
+  color: var(--renk-yazi-soluk);
+}
