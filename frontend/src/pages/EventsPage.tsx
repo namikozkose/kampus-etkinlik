@@ -1,18 +1,34 @@
-import { useState } from "react";
-import type { Category } from "../types/campus-event";
-import { useEvents } from "../context/EventsContext";
-import { filterByCategory, searchEvents } from "../utils/filter-events";
+import { useEffect, useState } from "react";
+import { CATEGORIES, type CampusEvent, type Category } from "../types/campus-event";
+import { getEvents } from "../api/event-service";
+import { getErrorMessage } from "../api/client";
 import EventFilter from "../components/events/EventFilter";
 import EventList from "../components/events/EventList";
+import { ErrorMessage, Loading } from "../components/common/Status";
 
-// Arama ve kategori sadece bu sayfanın işi: context'te değil, burada
+// Arama ve kategori API'ye parametre olarak gider; süzmeyi backend yapar
 function EventsPage() {
-  const { events } = useEvents();
   const [searchText, setSearchText] = useState("");
   const [category, setCategory] = useState<Category | "">("");
+  const [events, setEvents] = useState<CampusEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const categories = [...new Set(events.map((e) => e.category))];
-  const filtered = filterByCategory(searchEvents(events, searchText), category);
+  // Arama ya da kategori değişince getEvents yeniden çağrılır
+  useEffect(() => {
+    let current = true; // eski isteğin geç gelen yanıtı yenisini ezmesin
+    setLoading(true);
+    setError("");
+    getEvents({ search: searchText, category })
+      .then((list) => current && setEvents(list))
+      .catch((err) => current && setError(getErrorMessage(err)))
+      .finally(() => current && setLoading(false));
+    return () => {
+      current = false;
+    };
+  }, [searchText, category]);
+
+  const filtering = searchText.trim() !== "" || category !== "";
 
   return (
     <section>
@@ -20,16 +36,24 @@ function EventsPage() {
       <EventFilter
         searchText={searchText}
         category={category}
-        categories={categories}
+        categories={CATEGORIES}
         onSearchChange={setSearchText}
         onCategoryChange={setCategory}
       />
-      {filtered.length > 0 && <p className="sonuc">{filtered.length} etkinlik listeleniyor.</p>}
-      <EventList
-        events={filtered}
-        emptyText="Aramanıza uygun etkinlik bulunamadı."
-        className="kartlar kartlar--uc"
-      />
+      {loading ? (
+        <Loading />
+      ) : error ? (
+        <ErrorMessage message={error} />
+      ) : (
+        <>
+          {events.length > 0 && <p className="sonuc">{events.length} etkinlik listeleniyor.</p>}
+          <EventList
+            events={events}
+            emptyText={filtering ? "Aramanıza uygun etkinlik bulunamadı." : "Henüz etkinlik yok."}
+            className="kartlar kartlar--uc"
+          />
+        </>
+      )}
     </section>
   );
 }

@@ -19,7 +19,7 @@ function EventList({
   return (
     <div className={className}>
       {events.map((event) => (
-        <EventCard key={event.id} event={event} />
+        <EventCard key={event._id} event={event} />
       ))}
     </div>
   );
