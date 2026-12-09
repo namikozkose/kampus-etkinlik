@@ -1,7 +1,10 @@
 export type Category = "Seminer" | "Atölye" | "Söyleşi" | "Yarışma";
 
+export const CATEGORIES: Category[] = ["Seminer", "Atölye", "Söyleşi", "Yarışma"];
+
+// API'den gelen etkinlik: kimlik _id, tarih "GG-AA-YYYY"
 export interface CampusEvent {
-  id: string;
+  _id: string;
   title: string;
   category: Category;
   capacity: number;
@@ -9,10 +12,24 @@ export interface CampusEvent {
   time: string;
   location: string;
   description: string;
+  owner: string; // etkinliği oluşturan kullanıcının _id'si
+  createdAt?: string;
+  updatedAt?: string;
   image?: string;
 }
 
-// Formdaki değerler: id yok, input hep metin verdiği için capacity string
+// API'ye gönderilen gövde: _id ve owner yok (owner'ı backend token'dan belirler)
+export interface EventPayload {
+  title: string;
+  category: Category;
+  date: string; // "GG-AA-YYYY"
+  time: string;
+  location: string;
+  capacity: number;
+  description: string;
+}
+
+// Formdaki değerler: input hep metin verir; tarih kutusu "YYYY-AA-GG" ister
 export interface EventFormData {
   title: string;
   category: Category | "";
